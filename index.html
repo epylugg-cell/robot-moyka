@@ -113,6 +113,7 @@
   <dialog class="lightbox" aria-label="Просмотр фотографии"><button class="lightbox-close" type="button" aria-label="Закрыть">×</button><img alt=""><div class="lightbox-caption"></div></dialog>
   <script>
     const menu=document.querySelector('.mobile-menu');menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
+    document.addEventListener('click',event=>{const link=event.target.closest('a');if(!link)return;const url=new URL(link.href,location.href);const goal=url.protocol==='tel:'?'phone_click':url.hostname==='wa.me'?'whatsapp_click':url.hostname==='yandex.ru'&&url.pathname==='/maps/org/218422917751/'?'route_click':null;if(goal)ym(114834030,'reachGoal',goal)});
     const dialog=document.querySelector('.lightbox'),full=dialog.querySelector('img'),caption=dialog.querySelector('.lightbox-caption');
     document.querySelectorAll('[data-caption]').forEach(button=>button.addEventListener('click',()=>{const image=button.querySelector('img');full.src=image.src;full.alt=image.alt;caption.textContent=button.dataset.caption;dialog.showModal()}));
     dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
